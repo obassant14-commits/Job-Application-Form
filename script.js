@@ -6,7 +6,7 @@
  */
 
 // TODO: Replace this placeholder with your actual n8n Webhook URL (POST).
-const N8N_WEBHOOK_URL = "https://bazzbossa.app.n8n.cloud/webhook/Job Application Form";
+const N8N_WEBHOOK_URL = "https://bazzbossa.app.n8n.cloud/webhook/job-application-form";
 
 // DOM Elements
 const form = document.getElementById("applicationForm");
