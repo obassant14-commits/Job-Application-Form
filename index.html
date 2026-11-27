@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Our Team | Job Application</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="application-card" aria-labelledby="page-heading">
+      <!-- Header Section -->
+      <header class="card-header">
+        <span class="badge">Careers</span>
+        <h1 id="page-heading">Join Our Team</h1>
+        <p class="subtitle">
+          Take the next step in your career. Fill out the application form below,
+          and our recruitment team will review your application.
+        </p>
+      </header>
+
+      <!-- Form Section (novalidate allows custom inline JS validation messages) -->
+      <form id="applicationForm" class="application-form" novalidate>
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullName">
+            Full Name <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="e.g., Jane Doe"
+            autocomplete="name"
+            required
+          />
+          <p class="error-message" id="fullNameError" role="alert"></p>
+        </div>
+
+        <!-- Email Address & Phone Number (2-column row on desktop/tablet) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">
+              Email Address <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="e.g., jane.doe@example.com"
+              autocomplete="email"
+              required
+            />
+            <p class="error-message" id="emailError" role="alert"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">
+              Phone Number <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="e.g., +1 555 123 4567"
+              autocomplete="tel"
+              required
+            />
+            <p class="error-message" id="phoneError" role="alert"></p>
+          </div>
+        </div>
+
+        <!-- Position & Years of Experience (2-column row on desktop/tablet) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="position">
+              Position <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="position" name="position" required>
+                <option value="" disabled selected>Select a position</option>
+                <option value="RPA Developer">RPA Developer</option>
+                <option value="Automation Engineer">Automation Engineer</option>
+                <option value="Software Engineer">Software Engineer</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="AI Engineer">AI Engineer</option>
+              </select>
+            </div>
+            <p class="error-message" id="positionError" role="alert"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="experience">
+              Years of Experience <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="number"
+              id="experience"
+              name="experience"
+              placeholder="e.g., 2"
+              min="0"
+              step="1"
+              required
+            />
+            <p class="error-message" id="experienceError" role="alert"></p>
+          </div>
+        </div>
+
+        <!-- LinkedIn URL (Optional) -->
+        <div class="form-group">
+          <label for="linkedin">
+            LinkedIn URL <span class="optional-label">(Optional)</span>
+          </label>
+          <input
+            type="url"
+            id="linkedin"
+            name="linkedin"
+            placeholder="https://www.linkedin.com/in/your-profile"
+            autocomplete="url"
+          />
+          <p class="error-message" id="linkedinError" role="alert"></p>
+        </div>
+
+        <!-- CV Upload (PDF only, single file) -->
+        <div class="form-group">
+          <label for="cv">
+            CV Upload (PDF only) <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+
+          <div class="file-dropzone" id="fileDropzone">
+            <input
+              type="file"
+              id="cv"
+              name="cv"
+              accept=".pdf,application/pdf"
+              required
+            />
+            <div class="dropzone-content">
+              <svg
+                class="upload-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <p class="dropzone-text">
+                <span class="dropzone-link">Click to upload</span> or drag and drop
+              </p>
+              <p class="dropzone-hint">Single PDF file only</p>
+            </div>
+          </div>
+
+          <!-- Selected File Preview -->
+          <div class="file-preview" id="filePreview" hidden>
+            <div class="file-info">
+              <svg
+                class="file-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              <div class="file-details">
+                <span class="file-name" id="fileName"></span>
+                <span class="file-size" id="fileSize"></span>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="remove-file-btn"
+              id="removeFileBtn"
+              aria-label="Remove selected CV"
+            >
+              Remove
+            </button>
+          </div>
+
+          <p class="error-message" id="cvError" role="alert"></p>
+        </div>
+
+        <!-- Submission Status Banner (Success / Error / Development Notice) -->
+        <div
+          id="formStatus"
+          class="form-status"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="submitBtn" class="submit-btn">
+          <span class="btn-spinner" id="btnSpinner" aria-hidden="true" hidden></span>
+          <span class="btn-text" id="btnText">Submit Application</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
